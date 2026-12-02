@@ -1,0 +1,175 @@
+/* 鸡乐盒 Plus — page layout on the Colorful and Vibrant design system.
+   Every colour, radius, space and shadow is a token from ds/tokens.css;
+   buttons, tags, status, glow and type styles come from ds/bundle.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-foundation);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+h1, h2, p, ul { margin: 0; }
+
+.app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background: var(--glow-ground);
+  box-shadow: var(--shadow-border-default);
+}
+.hero__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-6);
+}
+.hero__eyebrow { color: var(--text-secondary); }
+.hero__title { margin-top: var(--space-2); font-size: 2.25rem; }
+.hero__lead { margin-top: var(--space-3); color: var(--text-secondary); max-width: 28em; }
+.hero__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-floating);
+  animation: rise 500ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+/* ---------- Panels ---------- */
+.sections {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+.panel {
+  background: var(--bg-page);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-border-default);
+  padding: var(--space-4);
+  animation: rise 450ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+.sections .panel:nth-child(2) { animation-delay: 30ms; }
+.help { animation-delay: 60ms; }
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+/* ---------- Sound grid ---------- */
+.sound-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: var(--space-2);
+}
+.sound { width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sound--wide { grid-column: span 2; }
+/* The clip that is playing becomes the view's one primary button. */
+.sound[aria-pressed="true"] {
+  color: var(--text-inverse);
+  border-color: var(--ink-700);
+  background-color: var(--ink-700);
+  background-image: linear-gradient(to top, var(--ink-800), var(--ink-700));
+  box-shadow: var(--shadow-button-ink);
+}
+.sound[aria-pressed="true"]:hover { background-size: 100% 50%; box-shadow: var(--shadow-button-ink-hover); }
+
+/* ---------- Help ---------- */
+.help ul {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+}
+.help li { position: relative; padding-left: var(--space-4); }
+.help li::before {
+  content: "";
+  position: absolute;
+  left: var(--space-1);
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--ink-400);
+}
+.help a { color: var(--text-primary); font-weight: 600; text-underline-offset: 3px; }
+.help a:hover { color: var(--text-secondary); }
+
+/* ---------- Player bar ---------- */
+.player {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-4);
+  transform: translateX(-50%);
+  width: calc(100% - var(--space-8));
+  max-width: 560px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1\.5) var(--space-1\.5) var(--space-1\.5) var(--space-4);
+  background: var(--bg-clickable);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-overlay);
+  z-index: 10;
+}
+.player__status { flex-shrink: 0; }
+.player__title {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.player__controls { display: flex; gap: var(--space-1); flex-shrink: 0; }
+.player .cv-btn--sm { border-radius: var(--radius-full); padding: var(--space-1\.5) var(--space-3); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__art, .panel { animation: none; }
+  .cv-btn { transition: none; }
+}
+
+/* ---------- ≥ 640px ---------- */
+@media (min-width: 640px) {
+  .app { padding: var(--space-6) var(--space-8) 104px; gap: var(--space-6); }
+  .sections { gap: var(--space-6); }
+  .panel { padding: var(--space-6); }
+  .hero__body { padding: var(--space-10); }
+  .hero__title { font-size: 3rem; }
+  .sound-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .player { bottom: var(--space-6); }
+}
+
+/* ---------- ≥ 960px: hero side by side, panels in two columns ---------- */
+@media (min-width: 960px) {
+  .app { padding: var(--space-10) var(--space-10) 112px; }
+  .hero__body { flex-direction: row; align-items: center; justify-content: space-between; padding: var(--space-12); gap: var(--space-10); }
+  .hero__copy { flex: 1; }
+  .hero__art { flex: 0 1 460px; width: 460px; }
+  .sections { grid-template-columns: 1fr 1fr; }
+}
